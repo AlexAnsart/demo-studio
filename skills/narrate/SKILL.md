@@ -1,22 +1,24 @@
 ---
 name: narrate
-description: Generates a narration voiceover .mp3 for a demo video script using the ElevenLabs API — configurable voice/model/stability, deterministic output filename. Use when the user asks to add a voiceover, narration, or spoken audio to a demo/tutorial video, or names ElevenLabs explicitly.
+description: Generates a narration voiceover .mp3 for a demo video script using ElevenLabs or Atlas Cloud — configurable provider, voice, and model with a deterministic output filename. Use when the user asks to add a voiceover, narration, or spoken audio to a demo/tutorial video.
 ---
 
-# Narrate — generate a voiceover with ElevenLabs
+# Narrate — generate a voiceover
 
 Turns a plain-text script into an `.mp3` narration track. This is stage 1 of the
 full pipeline (`produce-video`); use it standalone if you already have a silent
 video and just need the voice.
 
-**Requires** `ELEVENLABS_API_KEY` (see `.env.example` at the project root — get
-a key at https://elevenlabs.io). No key, no narration — `produce-video` and
-`film-demo` both work fine without this skill (silent video only).
+Choose `elevenlabs` (the default) or `atlas` as the provider. The selected
+provider requires `ELEVENLABS_API_KEY` or `ATLASCLOUD_API_KEY`, respectively
+(see `.env.example` at the project root). No key, no narration —
+`produce-video` and `film-demo` both work fine without this skill (silent video
+only).
 
 ## Quick start
 
 ```bash
-pip install -r scripts/requirements.txt   # once
+pip install -r scripts/requirements.txt   # once, for the ElevenLabs provider
 
 python scripts/generate_narration.py \
   --out demos/<slug>/narration.mp3 \
@@ -26,15 +28,30 @@ python scripts/generate_narration.py \
 Or `--text-file script.txt` for longer scripts. The script writes exactly one
 `.mp3` at `--out` — no auto-naming, so it composes cleanly into a pipeline.
 
+For Atlas Cloud, select the provider explicitly:
+
+```bash
+python scripts/generate_narration.py \
+  --provider atlas \
+  --out demos/<slug>/narration.mp3 \
+  --text-file script.txt
+```
+
+Atlas uses `xai/tts-v1`, voice `eve`, and automatic language detection by
+default. Override these with `--model`, `--voice-id`, and `--language`. The
+generation request is submitted once; only prediction status is polled, with
+the bounded `--atlas-timeout` (120 seconds by default).
+
 ## Defaults (override via flags or `demo.config.json` → `narration`)
 
-| Setting | Default | Flag |
-|---------|---------|------|
-| Voice | "Rachel" (search by name in your ElevenLabs voice library) | `--voice-name` |
-| Voice ID (skips the name search) | — | `--voice-id` |
-| Model | `eleven_v3` | `--model` |
-| Stability | `1.0` (Robust — v3 scale: 0.0 Creative, 0.5 Natural, 1.0 Robust) | `--stability` |
-| Output format | `mp3_44100_128` | `--format` |
+| Setting | ElevenLabs | Atlas Cloud | Flag |
+|---------|------------|-------------|------|
+| Voice | `Rachel` (searched by name) | `eve` (voice ID) | `--voice-name` / `--voice-id` |
+| Model | `eleven_v3` | `xai/tts-v1` | `--model` |
+| Stability | `1.0` | — | `--stability` |
+| Language | — | `auto` | `--language` |
+| Speed | — | `1.0` | `--speed` |
+| Output | `mp3_44100_128` | MP3, 44.1 kHz, 128 kbps | `--format` (ElevenLabs only) |
 
 Pick a voice from your own ElevenLabs account (or a shared voice you've added
 to your library) and set it once in `demo.config.json` → `narration.voiceName`
@@ -69,6 +86,7 @@ the existing `.mp3` otherwise.
 
 ## Deliverable
 
-Report the output path, duration, voice/model used, and word count. If
-`ELEVENLABS_API_KEY` is missing, say so explicitly and stop — do not silently
-fall back to a different provider or skip narration without telling the user.
+Report the output path, duration, provider, voice/model used, and word count.
+If the selected provider's API key is missing, say so explicitly and stop — do
+not silently fall back to a different provider or skip narration without
+telling the user.

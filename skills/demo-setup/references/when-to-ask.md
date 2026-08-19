@@ -11,7 +11,7 @@ recording take or leak bad credentials.
 | Next.js default | `baseUrl: http://localhost:3000` |
 | Static `index.html`, no server | Record via `file://` — no dev server question |
 | No `/login` route, no auth middleware hints | `auth.loginRequired: false`, omit auth block from config |
-| User said "silent" / "no voice" / no ElevenLabs key in env | `narration.provider: "none"` |
+| User said "silent" / "no voice" / no selected provider key in env | `narration.provider: "none"` |
 | Monochrome / dark UI | `frame.preset: "studio-dark"` |
 | Light SaaS marketing site | Offer `clean-light` only if the UI is clearly light-first |
 
@@ -22,8 +22,9 @@ recording take or leak bad credentials.
 | Multiple possible dev ports / monorepo | "Which URL should demos open — A or B?" |
 | Login page exists OR user said "authenticated flow" | "Do demos need to log in? If yes I'll inspect the login form for selectors." |
 | Selectors not obvious after DOM inspect | "Confirm email field is `#email` / submit is `button[type=submit]`?" |
-| User wants narration but no `ELEVENLABS_API_KEY` | "Set the key in `.env` or switch to silent mode?" |
-| User wants narration + key present | "Which voice name from your ElevenLabs library?" (default from config if they don't care) |
+| User wants narration but the selected provider key is missing | "Set the key in `.env` or switch to silent mode?" |
+| User wants ElevenLabs narration + key present | "Which voice name from your ElevenLabs library?" (default from config if they don't care) |
+| User wants Atlas narration + key present | "Which Atlas voice ID should I use?" (default to `eve` if they don't care) |
 | User already described the full demo flow | **Do not** ask "what should the demo show?" — pre-fill `script.md` |
 
 ## Prefer reading over asking

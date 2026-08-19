@@ -47,7 +47,10 @@
   "narration": {
     "provider": "none",
     "voiceName": "Rachel",
+    "voiceId": null,
     "modelId": "eleven_v3",
+    "language": "auto",
+    "speed": 1.0,
     "stability": 1.0,
     "apiKeyEnv": "ELEVENLABS_API_KEY"
   },

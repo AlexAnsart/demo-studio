@@ -15,7 +15,7 @@ adds what happens *between* them; skipping them is how quality gets lost):
 
 | Stage | Skill to read | Owns |
 |-------|---------------|------|
-| Voice | `narrate` | ElevenLabs voice/model defaults, script script-writing rules, credits |
+| Voice | `narrate` | Provider-specific voice/model defaults, script-writing rules, credits |
 | Silent video | `film-demo` (+ its `reference.md`) | Camera model (focus/wide), cursor, speed-ups, guardrails, inspect/verify loop |
 | Sync + captions | `sync-narration` | Whisper alignment, segmentTargets, gaps, pre/post-roll, caption burn, ffmpeg gotchas |
 
@@ -106,9 +106,15 @@ Follow `narrate` exactly. Use the **current Say text** from `script.md`:
 
 ```bash
 python <narrate-skill-dir>/scripts/generate_narration.py \
+  --provider <demo.config.json narration.provider> \
   --out demos/<slug>/narration.mp3 \
   --text-file /tmp/say.txt
 ```
+
+Pass the configured provider's `modelId` and voice setting as `--model` and
+`--voice-name` (ElevenLabs) or `--voice-id` (Atlas). For Atlas, also pass
+`language` and `speed` when configured. Never silently substitute one provider
+when its key is missing.
 
 Gate: `ffprobe` duration > 0 and plausible (~150 words/min). Narration costs
 API credits — if the mp3 already exists and Say hasn't changed, reuse it; any

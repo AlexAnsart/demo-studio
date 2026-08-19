@@ -18,7 +18,7 @@ Launch demo (~60s, narrated + captioned) — recorded end-to-end with [`produce-
 |------------------|-------------|
 | You drive every click | Agent drives Playwright from a script |
 | Zooms added in post | Smart focus/wide camera baked in |
-| Voice + sync in a DAW | ElevenLabs + Whisper alignment automated |
+| Voice + sync in a DAW | ElevenLabs or Atlas Cloud + Whisper alignment automated |
 | Every take is different | Guardrails + verify loop before delivery |
 
 Works on **any web app** — Vite, Next.js, your own stack. One install, five skills.
@@ -47,10 +47,11 @@ Cloning **this repo** for the hello fixture: `npm install` (Playwright is alread
 
 | Tool | How to install | Used for |
 |------|----------------|----------|
-| **Python 3.9+** on `PATH` | [python.org](https://www.python.org/downloads/) | Whisper alignment, ElevenLabs script |
-| **elevenlabs** (Python) | `pip install -r skills/narrate/scripts/requirements.txt` | Text → `narration.mp3` |
+| **Python 3.9+** on `PATH` | [python.org](https://www.python.org/downloads/) | Whisper alignment and narration script |
+| **elevenlabs** (Python, ElevenLabs provider only) | `pip install -r skills/narrate/scripts/requirements.txt` | Text → `narration.mp3` |
 | **faster-whisper** (Python) | `pip install -r skills/sync-narration/scripts/requirements.txt` | Sentence timing (local, no API key) |
 | **`ELEVENLABS_API_KEY`** | Copy [`.env.example`](.env.example) → `.env` | ElevenLabs TTS only |
+| **`ATLASCLOUD_API_KEY`** | Copy [`.env.example`](.env.example) → `.env` | Atlas Cloud TTS only |
 
 Silent mode (`narration.provider: "none"`) needs **no** Python packages and **no** API key.
 
@@ -91,7 +92,7 @@ This creates `demo.config.json` at your project root (from [`demo.config.example
 
 > @film-demo Record a silent demo of the signup flow. Save to `demos/signup/demo.mp4`.
 
-Or full narrated pipeline (needs `ELEVENLABS_API_KEY` in `.env`):
+Or full narrated pipeline (needs the selected narration provider's key in `.env`):
 
 > @produce-video Produce a narrated demo of creating a task — voiceover and captions — save to `demos/create-task/demo.mp4`.
 
@@ -105,7 +106,7 @@ The agent writes the beat script, records the browser, composes zooms, runs qual
 |-------|------|
 | [demo-setup](skills/demo-setup) | One-time project config — dev server, auth, narration, scaffolds your first demo |
 | [film-demo](skills/film-demo) | Silent capture — Playwright, cursor, zone zooms, speed-ups, styled frame |
-| [narrate](skills/narrate) | ElevenLabs voiceover from your script |
+| [narrate](skills/narrate) | ElevenLabs or Atlas Cloud voiceover from your script |
 | [sync-narration](skills/sync-narration) | Whisper alignment, pause insertion, caption burn-in |
 | [produce-video](skills/produce-video) | End-to-end orchestrator — all of the above in one run |
 
@@ -177,7 +178,7 @@ Every field has a safe default in `skills/film-demo/scripts/config.mjs` — a pa
 | `camera` | Zone padding, max zoom, default pan/zoom duration |
 | `speedup` | How long waits/spinners/idle gaps are compressed (set `idleGapMin` very high for narrated demos) |
 | `frame` | Output size, preset, wallpaper, corner radius, title bar |
-| `narration` | `none` or `elevenlabs` — voice, model, API key env var name |
+| `narration` | `none`, `elevenlabs`, or `atlas` — voice, model, API key env var name |
 | `captions` | Burn-in on/off, line length |
 | `output` | Default folder for scaffolded demos (`demos/`) |
 
@@ -192,6 +193,9 @@ Every field has a safe default in `skills/film-demo/scripts/config.mjs` — a pa
 ```
 
 Only the fields you set override defaults; everything else falls back to `config.mjs`.
+
+For Atlas Cloud narration, use provider `atlas`, model `xai/tts-v1`, a voice
+ID such as `eve`, and `apiKeyEnv: "ATLASCLOUD_API_KEY"`.
 
 ---
 
@@ -362,6 +366,7 @@ Regenerate procedural ribbons/mesh: `node skills/film-demo/scripts/generate-wall
 | Variable | Required | Purpose |
 |----------|----------|---------|
 | `ELEVENLABS_API_KEY` | Narrated demos only | ElevenLabs TTS |
+| `ATLASCLOUD_API_KEY` | Narrated demos using `provider: "atlas"` | Atlas Cloud TTS |
 | `DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` | If `auth.loginRequired` | Off-camera login (names configurable via `auth.credentialsEnv`) |
 
 Never commit `.env`. See [`.env.example`](.env.example).

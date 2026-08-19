@@ -2,7 +2,7 @@
   "name": "demo-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "Agent skills that turn any web app into a polished, narrated demo video — Playwright capture, smart zooms, ElevenLabs voiceover, Whisper sync and burned captions.",
+  "description": "Agent skills that turn any web app into a polished, narrated demo video — Playwright capture, TTS voiceover, Whisper sync and burned captions.",
   "type": "module",
   "license": "MIT",
   "scripts": {

@@ -27,7 +27,16 @@ export const DEFAULT_CONFIG = {
     titlebarHeight: 0,
     trafficLights: true,
   },
-  narration: { provider: 'none', voiceName: 'Rachel', modelId: 'eleven_v3', stability: 1.0, apiKeyEnv: 'ELEVENLABS_API_KEY' },
+  narration: {
+    provider: 'none',
+    voiceName: 'Rachel',
+    voiceId: null,
+    modelId: 'eleven_v3',
+    language: 'auto',
+    speed: 1.0,
+    stability: 1.0,
+    apiKeyEnv: 'ELEVENLABS_API_KEY',
+  },
   captions: { enabled: true, maxCharsPerLine: 60 },
   output: { dir: 'demos' },
 }

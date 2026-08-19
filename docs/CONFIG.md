@@ -27,9 +27,10 @@ root to start from a template.
 | `frame.radius` | `0` | Overrides the preset's window corner radius in px (`0` = square) |
 | `frame.titlebarHeight` | `0` | Overrides the preset's macOS-style title bar height in px (`0` = no title bar) |
 | `frame.trafficLights` | `true` | Set to `false` to hide the title bar dots |
-| `narration.provider` | `none` | `none` (silent pipeline, no API key) or `elevenlabs` |
-| `narration.voiceName` / `modelId` / `stability` | `Rachel` / `eleven_v3` / `1.0` | Passed to `narrate`'s `generate_narration.py` |
-| `narration.apiKeyEnv` | `ELEVENLABS_API_KEY` | Name of the env var holding the key |
+| `narration.provider` | `none` | `none` (silent pipeline, no API key), `elevenlabs`, or `atlas` |
+| `narration.voiceName` / `modelId` / `stability` | `Rachel` / `eleven_v3` / `1.0` | ElevenLabs settings passed to `narrate`'s `generate_narration.py` |
+| `narration.voiceId` / `language` / `speed` | `null` / `auto` / `1.0` | Atlas settings; its script defaults are voice `eve` and model `xai/tts-v1` |
+| `narration.apiKeyEnv` | `ELEVENLABS_API_KEY` | Name of the selected provider's key env var; use `ATLASCLOUD_API_KEY` for Atlas |
 | `captions.enabled` | `true` | Burn captions during `sync-narration` |
 | `captions.maxCharsPerLine` | `60` | Soft wrap target (hard cap is 80, enforced by `build-plan-from-align.js`) |
 | `output.dir` | `demos` | Where scaffolded demo folders and final videos live |
